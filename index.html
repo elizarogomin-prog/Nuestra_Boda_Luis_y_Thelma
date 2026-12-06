@@ -65,7 +65,7 @@ section h2,section p,section .boton{position:relative;z-index:1}
 .tarjeta{
   border:0;
   border-radius:0;
-  background:url("arco-natural.svg") center/100% 100% no-repeat;
+  background:url("arco.svg") center/100% 100% no-repeat;
   min-height:440px;
   padding:120px 55px 40px;
   margin:24px -30px 0;
@@ -82,6 +82,7 @@ section h2,section p,section .boton{position:relative;z-index:1}
   padding:0;
   width:auto;
 		
+.boton svg{width:20px;height:20px;vertical-align:-4px;margin-right:4px;pointer-events:none}
 </style>
 </head>
 <body class="cerrado">
@@ -116,11 +117,8 @@ section h2,section p,section .boton{position:relative;z-index:1}
 
 <section class="revela">
   <p class="mini">Con la bendición de Dios</p>
-  <button class="boton" id="promesa">Toca para leer un mensaje</button>
-  <div id="mensaje" hidden>
-    <p class="verso">Damos gracias a Dios por este nuevo comienzo y queremos celebrarlo contigo.</p>
-    <p class="verso">«Así que, lo que Dios juntó, no lo separe el hombre.»<br>Marcos 10:9</p>
-  </div>
+  <p class="verso">Damos gracias a Dios por este nuevo comienzo y queremos celebrarlo contigo.</p>
+  <p class="verso">«Así que, lo que Dios juntó, no lo separe el hombre.»<br>Marcos 10:9</p>
 </section>
 
 <section class="revela">
@@ -185,10 +183,10 @@ section h2,section p,section .boton{position:relative;z-index:1}
 
 <section class="revela">
   <h2>Nuestro viaje</h2>
-  <p>Su presencia es nuestro mayor regalo. Si desean obsequiarnos algo, agradecemos su aporte para nuestro viaje.</p>
+  <p>Tu presencia es nuestro mayor regalo. Si deseas obsequiarnos algo, agradecemos tu aporte para nuestro viaje.</p>
   <!-- Guarda la imagen del QR como qr.png en la misma carpeta -->
   <div class="qrmarco">
-  <button class="boton" id="verqr">🎁 Ver código QR</button>
+  <button class="boton" id="verqr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8C10 3 6 4 7.5 7M12 8c2-5 6-4 4.5-1"/></svg> Ver código QR</button>
   <img hidden id="qr" src="qr.jpeg" alt="Código QR para aportar al viaje">
 </div>
   <p class="verso">«El amor nunca deja de ser.»<br>1 Corintios 13:8</p>
@@ -227,7 +225,7 @@ for (let n = 1; n <= 31; n++) {
   if (n === 9) x.className = "dia";
   document.querySelector(".cal").appendChild(x);
 }
-document.getElementById("promesa").onclick = e => { document.getElementById("mensaje").hidden = false; e.target.hidden = true; };
+
 document.getElementById("verqr").onclick = e => { document.getElementById("qr").hidden = false; e.target.hidden = true; };
 document.querySelectorAll(".galeria img").forEach(i => i.onclick = () => i.classList.toggle("grande"));
 function petalos(){
