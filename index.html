@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luis Rodolfo &amp;Thelma Patricia  · Nuestra boda</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+	
+<style>
+/* CAMBIA AQUÍ LOS COLORES */
+:root{--verde:#33493a;--salvia:#8a9e85;--champan:#f1e6d2;--perla:#fbf8f1;--oro:#b59a62}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cormorant Garamond',serif;background:var(--perla);color:var(--verde);text-align:center;font-size:1.2rem;line-height:1.5}
+body.cerrado{overflow:hidden}
+#portada{position:fixed;inset:0;z-index:10;background:var(--verde);color:var(--perla);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;transition:opacity 1s,visibility 1s}
+#portada.oculta{opacity:0;visibility:hidden}
+section{max-width:520px;margin:auto;padding:60px 24px}
+.banda{max-width:none;background:var(--champan)}
+.oscura{max-width:none;background:var(--verde);color:var(--perla)}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400}
+h1{font-size:3.4rem;line-height:1.15}
+h2{font-size:2.6rem;margin-bottom:16px}
+.mini{letter-spacing:.3em;text-transform:uppercase;font-size:.85rem}
+.boton{display:inline-block;margin-top:16px;padding:12px 28px;border:1px solid var(--oro);border-radius:40px;background:var(--perla);color:var(--verde);font:600 1.05rem 'Cormorant Garamond',serif;text-decoration:none;cursor:pointer}
+.flor{width:130px;height:170px}
+.flor.grande{animation:mecer 5s ease-in-out infinite;transform-origin:bottom}
+@keyframes mecer{50%{transform:rotate(4deg)}}
+#cuenta{display:flex;justify-content:center;gap:10px}
+#cuenta div{background:var(--perla);border-radius:50px 50px 12px 12px;width:72px;padding:16px 0;font-size:.9rem}
+#cuenta b{display:block;font-size:1.8rem}
+.tarjeta{border:1px solid var(--oro);border-radius:160px 160px 14px 14px;padding:50px 20px 30px;margin-top:24px}
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.galeria img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:80px 80px 8px 8px;background:var(--salvia)}
+.revela{opacity:0;transform:translateY(30px);transition:1s}
+.revela.visible{opacity:1;transform:none}
+#musica{position:fixed;right:16px;bottom:16px;z-index:5;width:52px;height:52px;border-radius:50%;border:1px solid var(--oro);background:var(--perla);color:var(--verde);font-size:1.4rem;cursor:pointer}
+.verso{font-style:italic;max-width:380px;margin:18px auto}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.cal .dia{background:var(--verde);color:var(--perla);border-radius:50%}
+.linea{list-style:none;position:relative;margin-top:20px}
+.linea::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--oro)}
+.linea li{width:50%;padding:8px 10px 18px;min-height:110px}
+.linea li+li{margin-top:-55px}
+.linea li:nth-child(even){margin-left:50%}
+.linea svg{width:58px;height:58px;fill:none;stroke:var(--verde);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.linea li::after{content:"~ • ~";display:block;color:var(--oro)}
+section{position:relative}
+.ramo{position:absolute;top:50%;width:78px;height:180px;margin-top:-90px;pointer-events:none}
+.ramo.izq{left:calc(50% - 50vw)}
+.ramo.der{right:calc(50% - 50vw);transform:scaleX(-1)}
+body{overflow-x:hidden}
+section{padding-left:64px!important;padding-right:64px!important}
+section h2,section p,section .boton{position:relative;z-index:1}
+#qr{width:220px;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--oro);border-radius:14px;padding:10px;margin-top:16px}
+.petalo{position:fixed;top:-20px;width:14px;height:20px;background:var(--champan);border:1px solid var(--oro);border-radius:80% 0;pointer-events:none;z-index:4;animation:caer 7s linear forwards}
+@keyframes caer{to{transform:translate(60px,110vh) rotate(360deg)}}
+.galeria img{cursor:pointer;transition:.4s}
+.galeria img.grande{grid-column:1/-1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:600px){section:not(.banda):not(.oscura) .ramo.izq{left:-40px}section:not(.banda):not(.oscura) .ramo.der{right:-40px}}
+#cuenta{gap:5px}#cuenta div{width:58px}
+.sinflor .ramo{display:none}
+.linea img{width:70px;height:70px;object-fit:contain}
+.tarjeta{
+  border:0;
+  border-radius:0;
+  background:url("arco-natural.svg") center/100% 100% no-repeat;
+  min-height:440px;
+  padding:120px 55px 40px;
+  margin:24px -30px 0;
+}
+	section h1{font-size:2.6rem}
+	
+	[hidden]{display:none!important}
+.qrmarco{position:relative;width:270px;margin:18px auto 0;padding:150px 56px 50px;background:url("qr.svg") center/100% 100% no-repeat}
+.qrmarco #verqr{margin:0;padding:12px 14px}
+.qrmarco #qr{width:100%;margin:0;border:0;padding:0}
+	
+	.qrmarco:has(#qr[hidden]){
+  background:none;
+  padding:0;
+  width:auto;
+		
+</style>
+</head>
+<body class="cerrado">
+
+<!-- Dibujo de flores cartucho -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="cartucho" viewBox="0 0 130 170">
+    <path d="M62 85C60 120 66 145 70 170M92 105C85 130 76 150 70 170" stroke="#6f8a66" stroke-width="4" fill="none"/>
+    <path d="M70 168C30 150 14 115 16 82C45 100 66 128 70 168Z" fill="#8a9e85"/>
+    <path d="M62 88C35 76 22 48 30 14C48 28 66 24 94 12C98 48 86 76 62 88Z" fill="#fbf8f1" stroke="#b59a62"/>
+    <path d="M62 86C55 66 58 48 66 36" stroke="#d9a93f" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M92 107C78 98 76 80 82 62C91 70 101 68 115 60C117 82 108 100 92 107Z" fill="#f1e6d2" stroke="#b59a62"/>
+  </symbol>
+<symbol id="guia" viewBox="0 0 130 300"><g transform="translate(0 75) rotate(-55)"><path d="M0 0C20-35 65-35 100-5C65 25 25 28 0 0Z" fill="#2f5a3c"/><path d="M0 0Q50-8 100-5" stroke="#8fb08a" fill="none"/></g><g transform="translate(0 105) rotate(5) scale(.9)"><path d="M0 0C20-35 65-35 100-5C65 25 25 28 0 0Z" fill="#2f5a3c"/><path d="M0 0Q50-8 100-5" stroke="#8fb08a" fill="none"/></g><g transform="translate(0 190) rotate(-30)"><path d="M0 0C20-35 65-35 100-5C65 25 25 28 0 0Z" fill="#2f5a3c"/><path d="M0 0Q50-8 100-5" stroke="#8fb08a" fill="none"/></g><g transform="translate(0 215) rotate(40)"><path d="M0 0C20-35 65-35 100-5C65 25 25 28 0 0Z" fill="#2f5a3c"/><path d="M0 0Q50-8 100-5" stroke="#8fb08a" fill="none"/></g><g transform="translate(0 275) rotate(-10) scale(.7)"><path d="M0 0C20-35 65-35 100-5C65 25 25 28 0 0Z" fill="#2f5a3c"/><path d="M0 0Q50-8 100-5" stroke="#8fb08a" fill="none"/></g><path d="M-5 290Q35 220 12 145T20 45" stroke="#5f7f52" stroke-width="4" fill="none"/><use href="#cartucho" width="95" height="124" transform="translate(0 85) rotate(18 45 60)"/><use href="#cartucho" width="62" height="82" transform="translate(5 5) rotate(5 30 40)"/></symbol>
+</svg>
+
+<div id="portada">
+  <svg class="flor grande"><use href="#cartucho"/></svg>
+  <p class="mini">Nuestra boda</p>
+  <h1>Luis &amp; Thelma</h1>
+  <p>09 · 01 · 2027</p>
+  <button class="boton" id="abrir">Abrir invitación</button>
+</div>
+
+<section class="revela sinflor">
+  <svg class="flor"><use href="#cartucho"/></svg>
+  <p class="mini">Nos casamos</p>
+  <h1>Luis Rodolfo<br>Velasco Hooper<br>&amp;<br>Thelma Patricia<br>Herrera Gutiérrez</h1>
+  <p>Queremos compartir este día tan especial contigo.</p>
+  <p class="mini">Sábado 09 de enero de 2027</p>
+</section>
+
+<section class="revela">
+  <p class="mini">Con la bendición de Dios</p>
+  <button class="boton" id="promesa">Toca para leer un mensaje</button>
+  <div id="mensaje" hidden>
+    <p class="verso">Damos gracias a Dios por este nuevo comienzo y queremos celebrarlo contigo.</p>
+    <p class="verso">«Así que, lo que Dios juntó, no lo separe el hombre.»<br>Marcos 10:9</p>
+  </div>
+</section>
+
+<section class="revela">
+  <h2>Enero 2027</h2>
+  <div class="cal"><b>L</b><b>M</b><b>M</b><b>J</b><b>V</b><b>S</b><b>D</b><span></span><span></span><span></span><span></span></div>
+</section>
+
+<section class="banda">
+  <h2>Falta muy poco</h2>
+  <div id="cuenta">
+    <div><b id="d">0</b>días</div><div><b id="h">0</b>horas</div>
+    <div><b id="m">0</b>min</div><div><b id="s">0</b>seg</div>
+  </div>
+</section>
+
+<section class="revela sinflor">
+  <div class="tarjeta">
+    <h2>Ceremonia</h2>
+    <p><b>16:30</b><br>Iglesia de Sarco</p>
+    <a class="boton" href="https://maps.app.goo.gl/TNUNMpyD3NHXzu799" target="_blank" rel="noopener">Ver ubicación</a>
+  </div>
+  <div class="tarjeta">
+    <h2>Recepción</h2>
+    <p><b>18:00</b><br>Salón de eventos Sidrus</p>
+    <a class="boton" href="https://maps.app.goo.gl/L15FLdMyBEMJbfFA9" target="_blank" rel="noopener">Ver ubicación</a>
+  </div>
+</section>
+
+<section class="oscura revela sinflor" >
+  <svg class="flor grande"><use href="#cartucho"/></svg>
+  <h2>Un baile muy especial</h2>
+  <p>Habrá un momento que no te puedes perder.<br>¡Acompáñanos en la pista!</p>
+</section>
+
+<section class="revela sinflor">
+  <h2>Itinerario</h2>
+  <!-- Cada <li> es un momento. Borra o copia líneas -->
+    <ul class="linea">
+    <li class="revela"><img src="iglesia.png" alt=""><p>Ceremonia religiosa<br></p></li>
+    <li class="revela"><img src="recepcion.png" alt=""><p>Recepción<br></p></li>
+    <li class="revela"><img src="vals.png" alt=""><p>Vals de los novios y brindis</p></li>
+    <li class="revela"><img src="cena.png" alt=""><p>Cena</p></li>
+    <li class="revela"><img src="baile1.png" alt=""><p>Baile especial</p></li>
+    <li class="revela"><img src="torta.png" alt=""><p>Torta</p></li>
+    <li class="revela"><img src="corazon.png" alt=""><p>Gracias por acompañarnos</p></li>
+  </ul>
+</section>
+
+<section class="banda revela">
+  <h2>Código de vestimenta</h2>
+  <p class="mini">Formal</p>
+  <img src="vestimenta.svg" alt="Traje y vestido formal" style="width:230px;max-width:100%;margin-top:18px;position:relative;z-index:1">
+</section>
+
+
+
+<section class="banda revela">
+  <h2>Confirma tu asistencia</h2>
+  <p>Tu presencia es muy importante para nosotros.</p>
+  <a class="boton" id="confirmar" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+</section>
+
+<section class="revela">
+  <h2>Nuestro viaje</h2>
+  <p>Su presencia es nuestro mayor regalo. Si desean obsequiarnos algo, agradecemos su aporte para nuestro viaje.</p>
+  <!-- Guarda la imagen del QR como qr.png en la misma carpeta -->
+  <div class="qrmarco">
+  <button class="boton" id="verqr">🎁 Ver código QR</button>
+  <img hidden id="qr" src="qr.jpeg" alt="Código QR para aportar al viaje">
+</div>
+  <p class="verso">«El amor nunca deja de ser.»<br>1 Corintios 13:8</p>
+</section>
+
+<audio id="cancion" src="musica.mp3" loop></audio>
+<button id="musica" aria-label="Reproducir o pausar música">♪</button>
+
+<script>
+// CAMBIA AQUÍ: número con código de país, sin + ni espacios
+const WHATSAPP = "59179794263";
+document.getElementById("confirmar").href =
+  "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("¡Hola! Confirmo mi asistencia a la boda. Mi nombre es: ");
+
+const audio = document.getElementById("cancion"), btn = document.getElementById("musica");
+audio.onplay = () => btn.textContent = "❚❚";
+audio.onpause = () => btn.textContent = "♪";
+const tocar = () => audio.play().catch(() => {});
+btn.onclick = () => audio.paused ? tocar() : audio.pause();
+document.getElementById("abrir").onclick = () => {
+  document.getElementById("portada").classList.add("oculta");
+  document.body.classList.remove("cerrado");
+  tocar();
+};
+
+const fecha = new Date("2027-01-09T16:30:00-04:00");
+function contar(){
+  let t = Math.max(0, Math.floor((fecha - Date.now()) / 1000));
+  const v = {d: t/86400, h: t%86400/3600, m: t%3600/60, s: t%60};
+  for (const k in v) document.getElementById(k).textContent = Math.floor(v[k]);
+}
+contar(); setInterval(contar, 1000);
+
+for (let n = 1; n <= 31; n++) {
+  const x = document.createElement("span"); x.textContent = n;
+  if (n === 9) x.className = "dia";
+  document.querySelector(".cal").appendChild(x);
+}
+document.getElementById("promesa").onclick = e => { document.getElementById("mensaje").hidden = false; e.target.hidden = true; };
+document.getElementById("verqr").onclick = e => { document.getElementById("qr").hidden = false; e.target.hidden = true; };
+document.querySelectorAll(".galeria img").forEach(i => i.onclick = () => i.classList.toggle("grande"));
+function petalos(){
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement("i"); p.className = "petalo";
+    p.style.left = Math.random()*100 + "vw"; p.style.animationDelay = Math.random()*3 + "s";
+    document.body.appendChild(p); setTimeout(() => p.remove(), 11000);
+  }
+}
+document.getElementById("abrir").addEventListener("click", petalos);
+document.querySelectorAll("section").forEach((sec, n) => {
+  const f = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  f.setAttribute("preserveAspectRatio", n % 2 ? "xMinYMid meet" : "xMinYMid meet");
+  f.setAttribute("viewBox", "0 0 130 300");
+  f.setAttribute("class", "ramo " + (n % 2 ? "izq" : "der"));
+  f.innerHTML = '<use href="#guia"/>';
+  sec.appendChild(f);
+});
+const ver = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add("visible")), {threshold:.1});
+document.querySelectorAll(".revela").forEach(x => ver.observe(x));
+</script>
+</body>
+</html>
